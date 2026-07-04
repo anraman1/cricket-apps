@@ -35,3 +35,4 @@ Open `index.html` in your browser.
 ## Note
 
 This version stores data only in the browser using local storage. For a true multi-user live app, connect this frontend to Firebase or Supabase.
+ 
