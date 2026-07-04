@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket Score App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cricket Score App</h1>
+    <p>Simple public score capture app for local cricket matches</p>
+  </header>
+
+  <main class="container">
+    <section class="card setup-card">
+      <h2>Match Setup</h2>
+      <div class="grid">
+        <label>
+          Team A
+          <input type="text" id="teamA" placeholder="Example: Super Kings" />
+        </label>
+        <label>
+          Team B
+          <input type="text" id="teamB" placeholder="Example: Warriors" />
+        </label>
+        <label>
+          Batting Team
+          <select id="battingTeam">
+            <option value="teamA">Team A</option>
+            <option value="teamB">Team B</option>
+          </select>
+        </label>
+        <label>
+          Match Overs
+          <input type="number" id="matchOvers" min="1" max="50" value="20" />
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="startMatchBtn">Start / Update Match</button>
+        <button id="resetBtn" class="secondary">Reset Match</button>
+      </div>
+    </section>
+
+    <section class="score-card">
+      <div class="score-top">
+        <div>
+          <p class="small-title">Batting</p>
+          <h2 id="battingTeamName">Team A</h2>
+        </div>
+        <div class="score-box">
+          <span id="runs">0</span>/<span id="wickets">0</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div>
+          <p>Overs</p>
+          <strong id="overs">0.0</strong>
+        </div>
+        <div>
+          <p>Balls</p>
+          <strong id="balls">0</strong>
+        </div>
+        <div>
+          <p>Run Rate</p>
+          <strong id="runRate">0.00</strong>
+        </div>
+        <div>
+          <p>Target Overs</p>
+          <strong id="targetOvers">20</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card scoring-card">
+      <h2>Score Entry</h2>
+      <div class="run-buttons">
+        <button data-runs="0">0</button>
+        <button data-runs="1">1</button>
+        <button data-runs="2">2</button>
+        <button data-runs="3">3</button>
+        <button data-runs="4">4</button>
+        <button data-runs="6">6</button>
+      </div>
+
+      <div class="button-row">
+        <button id="wideBtn">Wide +1</button>
+        <button id="noBallBtn">No Ball +1</button>
+        <button id="wicketBtn" class="danger">Wicket</button>
+        <button id="undoBtn" class="secondary">Undo</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ball-by-Ball</h2>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for GitHub Pages. Data is saved in this browser using local storage.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
