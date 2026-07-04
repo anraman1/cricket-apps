@@ -35,11 +35,17 @@
           Match Overs
           <input type="number" id="matchOvers" min="1" max="50" value="20" />
         </label>
+        <label>
+          Match Result
+          <input type="text" id="matchResult" placeholder="Example: Team A won by 20 runs" />
+        </label>
       </div>
       <div class="button-row">
         <button id="startMatchBtn">Start / Update Match</button>
+        <button id="completeMatchBtn" class="success">Complete Match</button>
         <button id="resetBtn" class="secondary">Reset Match</button>
       </div>
+      <p id="saveMessage" class="save-message"></p>
     </section>
 
     <section class="score-card">
@@ -93,15 +99,24 @@
     </section>
 
     <section class="card">
+      <h2>Completed Matches</h2>
+      <p class="hint">Completed matches are saved locally. After Firebase setup, they will also save to Firestore.</p>
+      <ul id="completedMatchesList" class="history-list"></ul>
+    </section>
+
+    <section class="card">
       <h2>Ball-by-Ball</h2>
       <ul id="historyList" class="history-list"></ul>
     </section>
   </main>
 
   <footer>
-    <p>Built for GitHub Pages. Data is saved in this browser using local storage.</p>
+    <p>Built for GitHub Pages. Completed matches can be saved to Firebase Firestore after setup.</p>
   </footer>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
